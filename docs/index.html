@@ -1,124 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mosh | AI Engineer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mosh | AI Engineer</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--accent:#4f46e5;--pink:#ec4899;--bg:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--card:#f8fafc;--on-accent:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--text:#f1f5f9;--muted:#94a3b8;--accent:#818cf8;--border:#232733;--card:#12151c;--on-accent:#0b0d12}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:var(--text);background:var(--bg);overflow-x:hidden}
+.mono,.eyebrow,nav,.tile li,.stat,.strip,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:12px;z-index:10;max-width:760px;margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);font-size:14px;width:calc(100% - 24px)}
+nav a{color:var(--muted);text-decoration:none} nav a.logo{color:var(--text);font-weight:700}
+.links{display:flex;gap:22px}
+.button{display:inline-block;padding:.75rem 1.4rem;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:999px;font:600 15px/1.4 system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+nav .button{color:var(--on-accent);padding:.5rem 1.1rem}
+.button.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.button:hover{transform:translateY(-3px)}
+header{text-align:center;padding:96px 0 40px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);margin:0 0 18px}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;letter-spacing:-.045em;margin:0 auto 24px;max-width:11ch}
+.gradient{background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.stage{margin:24px 0 0;border-radius:28px;padding:clamp(18px,4vw,44px);background:radial-gradient(120% 140% at 0 0,#4f46e5,transparent 62%),radial-gradient(120% 140% at 100% 100%,#ec4899,transparent 60%),#1b1740;color:#fff}
+.term{background:rgba(8,8,20,.78);border-radius:16px;padding:18px;overflow:hidden}
+.term pre{width:fit-content;margin:0 auto;font-size:clamp(9px,2.1vw,17px);line-height:1.75;white-space:pre}
+.stage p{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 0;font-size:14px}
+.stage button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 16px;cursor:pointer}
+.strip{overflow:hidden;margin:36px 0 0;color:var(--muted);font-size:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip div{display:flex;width:max-content;animation:slide 30s linear infinite} .strip span{padding:0 26px;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding-top:112px;scroll-margin-top:40px}
+h2{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 32px;max-width:18ch}
+.rows{border-top:1px solid var(--border)}
+.row{display:grid;grid-template-columns:70px 1fr 1.3fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--border);align-items:start}
+.row b{font:400 13px ui-monospace,monospace;color:var(--accent);padding-top:8px}
+.row h3{margin:0;font-size:1.5rem;letter-spacing:-.02em;line-height:1.25} .row p{margin:0;color:var(--muted)}
+.note{color:var(--muted);max-width:640px;margin:22px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:22px;overflow:hidden;background:var(--card);transition:transform .2s,border-color .2s}
+.tile.wide,.tile:nth-last-child(-n+2){grid-column:span 3}
+.tile:hover,.tile:focus-within{transform:translateY(-5px);border-color:var(--accent)}
+.art{height:150px;display:grid;place-items:center;color:#fff;overflow:hidden} .art pre{margin:0;font-size:14px;max-width:100%;padding:0 10px}
+.a1{background:linear-gradient(135deg,#4f46e5,#ec4899)} .a2{background:#14132e} .a3{background:linear-gradient(135deg,#ec4899,#f59e0b)} .a4{background:linear-gradient(135deg,#0ea5e9,#4f46e5)} .a5{background:#0f172a} .a6{background:linear-gradient(135deg,#8b5cf6,#ec4899)} .a7{background:linear-gradient(135deg,#312e81,#4f46e5)}
+.body{padding:20px;display:flex;flex-direction:column;flex:1} .body h3{margin:0 0 6px;font-size:1.2rem} .body p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.body .stat{color:var(--text);font-size:13px}
+.tile ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 14px} .tile li{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 9px}
+.go{margin-top:auto;font-weight:600;text-decoration:none} .go::after{content:"";position:absolute;inset:0}
+.chat-box{border:1px solid var(--border);border-radius:22px;overflow:hidden;background:var(--card);max-width:760px}
+.messages{height:360px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:85%;padding:.65rem .9rem;border-radius:16px;white-space:pre-wrap}
+.bubble.user{align-self:flex-end;background:var(--accent);color:var(--on-accent)} .bubble.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--border)}
+.sources{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px} .source-tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.65}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-form input{flex:1;min-width:0;font:inherit;padding:.65rem .9rem;border-radius:999px;background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.chat-form .button:disabled{opacity:.5}
+footer{margin-top:120px;padding:80px 0 48px;border-top:1px solid var(--border);text-align:center}
+footer h2{margin:0 auto 26px} footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:820px){.tile,.tile.wide,.tile:nth-last-child(-n+2){grid-column:span 6} .row{grid-template-columns:1fr;gap:8px} .row b{padding:0} .links{display:none} header{padding-top:64px} section{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){.strip div{animation:none} html{scroll-behavior:auto} .tile,.button{transition:none}}
+
+/* colour way: paper, ink, lime */
+:root{--accent:#3d35d6;--pink:#3d35d6;--bg:#f3f3ee;--text:#0f100e;--muted:#5b5f57;--border:#d9dacf;--card:#fbfbf8;--on-accent:#fff;--lime:#c9f63f}
+@media (prefers-color-scheme:dark){:root{--accent:#b4a9ff;--bg:#0e0f0d;--text:#f2f3ec;--muted:#a3a89b;--border:#2a2c26;--card:#171814;--on-accent:#0e0f0d}}
+.button{background:var(--text);border-color:var(--text);color:var(--bg)} nav .button{color:var(--bg)}
+.button.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.gradient{background:linear-gradient(transparent 12%,var(--lime) 12% 92%,transparent 92%);color:#0f100e;-webkit-background-clip:border-box;background-clip:border-box;padding:0 .12em;display:inline-block}
+.stage{background:#0f100e;border:1px solid var(--border)} .term{background:#181a15;color:var(--lime)} .stage button{border-color:var(--lime);color:var(--lime)}
+.a1{background:var(--lime);color:#0f100e} .a2{background:#0f100e;color:var(--lime)} .a3{background:#b9aeff;color:#0f100e} .a4{background:#9fd8ff;color:#0f100e}
+.a5{background:#1c1e19;color:#f3f3ee} .a6{background:#ff9d7a;color:#0f100e} .a7{background:#3d35d6;color:#fff}
+footer{background:var(--lime);color:#0f100e;border:0;border-radius:28px;margin-bottom:24px;padding-left:20px;padding-right:20px}
+footer .button{background:#0f100e;border-color:#0f100e;color:#f3f3ee} footer a:not(.button),footer small{color:#0f100e}
+.tile.wide,.tile:nth-last-child(-n+2){grid-column:span 2}.tile.wide{grid-column:span 3}
+.more summary{cursor:pointer;display:table;margin:26px auto 0;padding:.6rem 1.3rem;border:1px solid var(--border);border-radius:999px;font-weight:600;list-style:none}
+.more summary::-webkit-details-marker{display:none} .more[open] summary{margin-bottom:22px}
+@media (max-width:820px){.tile,.tile.wide,.tile:nth-last-child(-n+2){grid-column:span 6}}
+</style>
 </head>
 <body>
-    <nav class="topbar">
-        <a class="logo" href="#">Mosh</a>
-        <div class="links">
-            <a href="#projects">Projects</a>
-            <a href="#chat">Chat</a>
-        </div>
-        <a href="https://github.com/Mosh1132" target="_blank" class="button">GitHub</a>
-    </nav>
-    <header class="hero">
-        <p class="eyebrow">AI ENGINEER · CANADA</p>
-        <h1> I build AI agents <span class="gradient">that ship.</span></h1>
-        <p class="lead">I'm a computer scientist in Ottawa, with an Honours degree in AI and Machine Learning from Carleton University.
-  I build agentic AI systems in Python, from multi-agent tools with human approval steps to RAG assistants that cite their sources.</p>
-        <div class="actions">
-            <a class="button" href="#projects">See my work</a>
-            <a href="https://www.linkedin.com/in/mosopefoluwa-oluwashina-9428b6300/" target="_blank" class="button ghost">LinkedIn</a>
-            <a class="button ghost" href="Oluwashina_Resume.pdf" download>Download resume</a>
-        </div>
-    </header>
-    <main>
-        <section id="projects">
-            <h2>Things I've built</h2>
-            <div class="grid">
-                <article class="card">
-                    <h3>Support Agent</h3>
-                    <p>A router sends each question to an orders agent or a read-only policy agent. Large refunds wait for a human.</p>
-                    <p class="stat">Routing accuracy 90% → 95% on 20 test questions</p>
-                    <ul>
-                        <li>Python</li>
-                        <li>FastAPI</li>
-                        <li>Pinecone</li>
-                        <li>Docker</li>
-                        <li>Prompt Engineering</li>
-                    </ul>
-                    <a href="https://github.com/Mosh1132/support-agent" target="_blank">View on GitHub</a>
-                </article>
-                <article class="card">
-                    <h3>Resume Chatbot</h3>
-                    <p>Ask questions about my experience, and get answers from my own documents.</p>
-                    <p class="stat">In progress</p>
-                    <ul>
-                        <li>RAG</li>
-                        <li>LangChain</li>
-                        <li>Prompt Engineering</li>
-                        <li>streaming</li>
-                    </ul>
-                    <a href="#chat">Try it below</a>
-                </article>
-                <article class="card">
-                    <h3>Text-to-SQL Evaluation</h3>
-                    <p>A reproducibility study showing exact-match scoring badly underestimates LLM performance.</p>
-                    <p class="stat">0.0 exact match vs ~83% valid SQL on BIRD</p>
-                    <ul>
-                        <li>LLMs</li>
-                        <li>evaluation</li>
-                        <li>OpenAI API</li>
-                    </ul>
-                    <a href="https://github.com/Mosh1132/text-to-sql-eval-sensitivity" target="_blank">View on GitHub</a>
-                </article>
-                <article class="card">
-                    <h3>Lung Segmentation</h3>
-                    <p>U-Net and Attention U-Net on chest X-rays, tested under noise, blur, and contrast loss.</p>
-                    <p class="stat">U-Net: Dice 0.87 on clean images. Noise-trained Attention U-Net: 0.84 under low contrast</p>
-                    <ul>
-                        <li>Deep learning</li>
-                        <li>segmentation</li>
-                    </ul>
-                    <a href="https://github.com/Mosh1132/lung-segmentation-robustness" target="_blank">View on GitHub</a>
-                </article>
-                <article class="card">
-                    <h3>Emoji-Aware Sentiment</h3>
-                    <p>Do emojis improve sentiment classification? Three strategies across classical and neural models.</p>
-                    <p class="stat">Emojis changed accuracy by 0.001</p>
-                    <ul>
-                        <li>NLP</li>
-                        <li>scikit-learn</li>
-                        <li>BiLSTM</li>
-                    </ul>
-                    <a href="https://github.com/Mosh1132/emoji-aware-sentiment-analysis" target="_blank">View on GitHub</a>
-                </article>
-                <article class="card">
-                    <h3>Stroke Prediction</h3>
-                    <p>Class-imbalance handling for a rare-event medical dataset.</p>
-                    <p class="stat">Upsampling lifted recall to ~0.80 to 0.85, but precision stayed low (~0.12 to 0.14)</p>
-                    <ul>
-                        <li>R</li>
-                        <li>imbalance</li>
-                        <li>evaluation</li>
-                    </ul>
-                    <a href="https://github.com/Mosh1132/stroke-prediction-r" target="_blank">View on GitHub</a>
-                </article>
-            </div>
-        </section>
-        <section id="chat">
-    <p class="eyebrow">ASK MY RESUME</p>
-    <h2>Chat with my resume</h2>
-    <p class="lead">An AI assistant that answers only from my resume and projects. It can make mistakes, so check anything important with me.</p>
+<nav><a class="logo" href="#">Mosh</a><div class="links"><a href="#services">Services</a><a href="#projects">Work</a></div><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a></nav>
+<div class="wrap">
+<header>
+  <p class="eyebrow">AI ENGINEER · CANADA</p>
+  <h1>I build AI agents <span class="gradient">that ship.</span></h1>
+  <p class="lead">I'm a computer scientist in Fredericton, with an Honours degree in AI and Machine Learning from Carleton University. I build agentic AI systems in Python, from multi-agent tools with human approval steps to RAG assistants that cite their sources.</p>
+  <div class="actions"><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a><a class="button ghost" href="#projects">See my work</a></div>
+</header>
 
-    <div class="chat-box">
-        <div id="messages" class="messages"></div>
-        <form id="chat-form" class="chat-form">
-            <input id="chat-input" type="text" placeholder="Ask about my experience" maxlength="500" autocomplete="off" required>
-            <button id="send" class="button" type="submit">Send</button>
-        </form>
-    </div>
+<div class="stage">
+  <div class="term"><pre id="demo" role="img" aria-label="Three bank exports with different columns turning into one checked table">DATE    PAYEE            CATEGORY      AMOUNT
+Oct 02  Office Depot     Supplies      -84.20
+Oct 05  Client payment   Income      1,200.00
+Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
+  <p><span>Messy exports in, one checked table out. Made-up data.</span><button id="replay" type="button">Replay</button></p>
+</div>
+<div class="strip" aria-label="Tools I work with"><div><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span><span aria-hidden="true" style="display:contents"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span></span></div></div>
+
+<section id="services">
+  <p class="eyebrow">SERVICES</p><h2>What I can do for you</h2>
+  <div class="rows">
+    <div class="row"><b>01</b><h3>Spreadsheet and report automation</h3><p>Merging exports, cleaning data and producing the report you now build by hand each week or month.</p></div>
+    <div class="row"><b>02</b><h3>AI for documents and replies</h3><p>Pulling details out of files, answering questions from your own documents with sources shown, and drafting routine replies for a person to approve.</p></div>
+    <div class="row"><b>03</b><h3>Contract engineering</h3><p>Extra hands on retrieval, multi-agent and evaluation work, including forward deployed roles with your customers.</p></div>
+  </div>
+  <p class="note">The assessment is free. You get a price and a written scope before any work starts, pay half up front and half on delivery, and I fix faults reported within 30 days.</p>
 </section>
-    </main>
-    <footer>
-        <p>Mosh Oluwashina</p>
-        <p><a href="mailto:moluwashina@gmail.com?subject=Hello%20Mosh&body=Hi%20Mosh%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.">moluwashina@gmail.com</a> · <a href="https://www.linkedin.com/in/mosopefoluwa-oluwashina-9428b6300/">LinkedIn</a></p>
-    </footer>
-    <script src="chat.js"></script>
+
+<section id="projects">
+  <p class="eyebrow">PROJECTS</p><h2>Things I've built</h2>
+  <div class="tiles"><article class="tile">
+  <div class="art a1" aria-hidden="true"><pre>"Hey Iron, log it"
+▁▃▆█▆▃▁▂▅▇▅▂▁</pre></div>
+  <div class="body"><h3>IronGraph</h3><p>A voice-first strength and fitness coach, built by a team of three, with safety checks on every reply.</p><p class="stat">6,600+ automated tests</p>
+  <ul><li>Python</li><li>LangGraph</li><li>pytest</li></ul></div>
+</article><article class="tile">
+  <div class="art a2" aria-hidden="true"><pre>ask → router ─┬→ orders → human ✓
+             └→ policy</pre></div>
+  <div class="body"><h3>Support Agent</h3><p>A router sends each question to an orders agent or a read-only policy agent. Large refunds wait for a human.</p><p class="stat">Routing 90% → 95% on 20 test questions</p>
+  <ul><li>FastAPI</li><li>Pinecone</li><li>Docker</li></ul><a class="go" href="https://github.com/Mosh1132/support-agent" target="_blank" rel="noopener">View on GitHub</a></div>
+</article><article class="tile">
+  <div class="art a3" aria-hidden="true"><pre>"…" → [1][2][3]</pre></div>
+  <div class="body"><h3>Resume Chatbot</h3><p>Ask about my experience and get answers from my own documents.</p><p class="stat">Sources shown on every answer</p>
+  <ul><li>RAG</li><li>LangChain</li></ul><a class="go" href="#chat">Try it below</a></div>
+</article></div>
+  <details class="more"><summary>4 more projects</summary><div class="tiles"><article class="tile wide">
+  <div class="art a4" aria-hidden="true"><pre>SELECT * ≠ select *</pre></div>
+  <div class="body"><h3>Text-to-SQL Evaluation</h3><p>A team study showing exact-match scoring badly underestimates LLM performance.</p><p class="stat">0.0 exact match vs ~83% valid SQL on BIRD</p>
+  <ul><li>LLMs</li><li>evaluation</li></ul><a class="go" href="https://github.com/Mosh1132/text-to-sql-eval-sensitivity" target="_blank" rel="noopener">View on GitHub</a></div>
+</article><article class="tile wide">
+  <div class="art a5" aria-hidden="true"><pre>░░▒▓██▓▒░░</pre></div>
+  <div class="body"><h3>Lung Segmentation</h3><p>A team project testing U-Net models on chest X-rays under noise, blur and contrast loss.</p><p class="stat">Dice 0.87 on clean images</p>
+  <ul><li>Deep learning</li></ul><a class="go" href="https://github.com/Mosh1132/lung-segmentation-robustness" target="_blank" rel="noopener">View on GitHub</a></div>
+</article><article class="tile wide">
+  <div class="art a6" aria-hidden="true"><pre>:)  :(  :|</pre></div>
+  <div class="body"><h3>Emoji-Aware Sentiment</h3><p>A team study of whether emojis improve sentiment classification.</p><p class="stat">Emojis changed accuracy by 0.001</p>
+  <ul><li>NLP</li><li>BiLSTM</li></ul><a class="go" href="https://github.com/Mosh1132/emoji-aware-sentiment-analysis" target="_blank" rel="noopener">View on GitHub</a></div>
+</article><article class="tile wide">
+  <div class="art a7" aria-hidden="true"><pre>·····●······●···</pre></div>
+  <div class="body"><h3>Stroke Prediction</h3><p>A team project on class imbalance in a rare-event medical dataset.</p><p class="stat">Recall ~0.80 to 0.85, precision ~0.12 to 0.14</p>
+  <ul><li>R</li><li>evaluation</li></ul><a class="go" href="https://github.com/Mosh1132/stroke-prediction-r" target="_blank" rel="noopener">View on GitHub</a></div>
+</article></div></details>
+</section>
+
+<section id="chat">
+  <p class="eyebrow">ASK MY RESUME</p><h2>Chat with my resume</h2>
+  <p class="note" style="margin:0 0 24px">An AI assistant that answers only from my resume and projects. It can make mistakes, so check anything important with me.</p>
+  <div class="chat-box">
+    <div id="messages" class="messages"></div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask about my experience" maxlength="500" autocomplete="off" required>
+      <button id="send" class="button" type="submit">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <h2>Have a task that eats hours every month?</h2>
+  <a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a>
+  <small>Mosh Oluwashina · <a href="mailto:moluwashina@gmail.com">moluwashina@gmail.com</a> · <a href="https://www.linkedin.com/in/mosopefoluwa-oluwashina-9428b6300/">LinkedIn</a> · <a href="https://github.com/Mosh1132">GitHub</a> · <a href="Oluwashina_Resume.pdf" download>Resume</a></small>
+</footer>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("demo"), done=el.textContent, timer;
+  var messy=["Date,Description,Debit,Credit;10/02,OFFICE DEPOT#","Posted|Payee|Amount;;2026-10-05|CLIENT PMT|1200","Txn Date; Details; Value; 9-Oct; ??? VENDOR; -46","{}[]<>;;,,||##??//==++**"].join("");
+  function run(){
+    clearInterval(timer);
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=done;return;}
+    var at=[],i; for(i=0;i<done.length;i++) at[i]=8+Math.random()*30+(i%47)*0.5;
+    var t=0;
+    timer=setInterval(function(){
+      var out="",left=0;
+      for(var k=0;k<done.length;k++){
+        var c=done[k];
+        if(c==="\n"||t>=at[k]) out+=c; else { out+=messy[(k*7+(t>>2))%messy.length]; left++; }
+      }
+      el.textContent=out; t++; if(!left) clearInterval(timer);
+    },55);
+  }
+  document.getElementById("replay").onclick=run; run();
+})();
+</script>
+<script src="chat.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
  
 ## About Mosh
  
-Mosopefoluwa (Mosh) Oluwashina is a computer science graduate based in Ottawa, Ontario, Canada.
+Mosopefoluwa (Mosh) Oluwashina is a computer science graduate based in Fredericton, New Brunswick, Canada.
 Mosh graduated in June 2026 with a Bachelor of Computer Science (B.C.S.) Honours from Carleton University, in the Artificial Intelligence and Machine Learning stream.
 Mosh's CGPA at Carleton University is 3.0 out of 4.0, and he received an Entrance Scholarship in 2021.
 Mosh is authorized to work in Canada only, and he is open to relocating within Canada.
