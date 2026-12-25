@@ -1,4 +1,5 @@
 import time
+from concurrent.futures import ThreadPoolExecutor
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from resume_chatbot.rag import ask, ask_stream, get_docs, get_sources, classifier
@@ -9,6 +10,7 @@ from fastapi import HTTPException, Request
 app = FastAPI()
 session = {}
 hits = {}
+pool = ThreadPoolExecutor(max_workers=8)
 LIMIT = 5          # questions
 WINDOW = 60        # per this many seconds
 
@@ -47,13 +49,15 @@ def chat(request: ChatRequest, http_request: Request):
 def chat_stream(request: ChatRequest, http_request: Request):
     check_rate_limit(http_request.client.host)
     history = session.setdefault(request.session_id, [])
+    # search the knowledge base while the classifier runs, instead of after it
+    docs_future = pool.submit(get_docs, request.question)
     label = classifier(request.question)
     print("LABEL:", repr(label), "| QUESTION:", request.question)
     if label == "future":
         reply = "Anticipate 🔜"
         history.append((request.question, reply))
         return StreamingResponse(iter([reply]), media_type="text/plain", headers={"X-Sources": ""})
-    docs = get_docs(request.question)
+    docs = docs_future.result()
     sources = "|".join(get_sources(docs))
     return StreamingResponse(
         ask_stream(request.question, history, docs),

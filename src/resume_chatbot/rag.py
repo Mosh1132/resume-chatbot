@@ -49,7 +49,8 @@ retriever = vectorstore.as_retriever(search_kwargs={'k':5})
 llm = ChatOpenAI(
     model="gpt-6-luna",
     api_key=get_api_key(),
-    max_tokens=200
+    max_tokens=200,
+    reasoning_effort="none"
 )
 def get_docs(query):
     return retriever.invoke(query)

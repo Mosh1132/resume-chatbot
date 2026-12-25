@@ -11,6 +11,16 @@ Mosh's main programming language is Python. He also uses SQL, JavaScript, HTML/C
 Mosh builds LLM applications, retrieval augmented generation (RAG) systems and agentic AI in Python.
 Mosh is looking for AI engineer, AI solutions engineer and forward deployed engineer roles in Canada.
  
+## Services Mosh offers
+ 
+Service Mosh offers: AI agents and workflow automation. Agents that carry out multi-step tasks with your tools, with a person approving anything risky.
+Service Mosh offers: Chatbots and knowledge assistants. Answers for your staff or customers drawn from your own documents, with sources shown.
+Service Mosh offers: AI inside your product. Adding model features to software you already have: the backend, the API and the deployment.
+Service Mosh offers: Data, spreadsheet and report automation. Cleaning and merging exports, building dashboards and forecasts, and producing the report you now build by hand.
+Service Mosh offers: AI testing and safety. Checking that an AI system answers correctly: test sets, retrieval scoring and prompt injection testing.
+Service Mosh offers: Contract and forward deployed engineering. Extra hands for your team, or working directly with your customers to get an AI system into use.
+To ask about a service, email Mosh at moluwashina@gmail.com with a description of the task.
+ 
 ## How to contact Mosh
  
 Mosh's email address is moluwashina@gmail.com.
@@ -67,7 +77,7 @@ In the Resume RAG, the model is told to answer only from the retrieved text, and
 In the Resume RAG, Mosh built a FastAPI backend with per visitor session history, a limit on question length, rate limiting per visitor, and CORS restricted to his own site's addresses, with all API keys kept on the server.
 In the Resume RAG, Mosh built a streaming endpoint, so the answer appears word by word in the chat window.
 In the Resume RAG, Mosh split the knowledge base by heading, so every retrieved chunk carries its section name, and each answer shows source tags naming the sections it came from.
-In the Resume RAG, a rule inside the answer prompt for questions about upcoming projects was ignored by the model, so Mosh replaced it with a separate intent classifier step in code that labels each question as future or now before the answer model runs. He evaluated it on 20 labelled questions (100% accuracy) and on a separate held out set of 20 questions in different wording (100% accuracy). When a real question was misclassified, he added it to the test set.
+In the Resume RAG, a rule inside the answer prompt for questions about upcoming projects was ignored by the model, so Mosh replaced it with a separate intent classifier step in code that labels each question as future or now before the answer model runs. He evaluated it on 20 labelled questions (100% accuracy). When a real question was misclassified, he added it to the test set.
 In the Resume RAG, questions about upcoming projects are answered with a fixed "Anticipate" reply instead of a model generated answer.
 In the Resume RAG, Mosh wrote the answer prompt so the model answers only from the retrieved context, speaks in the first person, keeps answers to 2 to 3 sentences, and says "I don't have that information" when the answer is not in the context.
 In the Portfolio website, Mosh built the site himself in HTML, CSS and JavaScript, with a responsive layout, automatic dark mode, a grid of project cards, and a chat widget that calls the Resume RAG API with fetch.

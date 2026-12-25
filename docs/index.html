@@ -23,7 +23,7 @@ nav .button{color:var(--on-accent);padding:.5rem 1.1rem}
 .button:hover{transform:translateY(-3px)}
 header{text-align:center;padding:96px 0 40px}
 .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);margin:0 0 18px}
-h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;letter-spacing:-.045em;margin:0 auto 24px;max-width:11ch}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;letter-spacing:-.045em;margin:0 auto 24px}
 .gradient{background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
@@ -76,6 +76,10 @@ footer h2{margin:0 auto 26px} footer small{display:block;margin-top:48px;color:v
 .a5{background:#1c1e19;color:#f3f3ee} .a6{background:#ff9d7a;color:#0f100e} .a7{background:#3d35d6;color:#fff}
 footer{background:var(--lime);color:#0f100e;border:0;border-radius:28px;margin-bottom:24px;padding-left:20px;padding-right:20px}
 footer .button{background:#0f100e;border-color:#0f100e;color:#f3f3ee} footer a:not(.button),footer small{color:#0f100e}
+.typing{display:inline-flex;gap:5px;padding:.35rem 0} .typing i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s} .typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}}
 .tile.wide,.tile:nth-last-child(-n+2){grid-column:span 2}.tile.wide{grid-column:span 3}
 .more summary{cursor:pointer;display:table;margin:26px auto 0;padding:.6rem 1.3rem;border:1px solid var(--border);border-radius:999px;font-weight:600;list-style:none}
 .more summary::-webkit-details-marker{display:none} .more[open] summary{margin-bottom:22px}
@@ -87,7 +91,7 @@ footer .button{background:#0f100e;border-color:#0f100e;color:#f3f3ee} footer a:n
 <div class="wrap">
 <header>
   <p class="eyebrow">AI ENGINEER · CANADA</p>
-  <h1>I build AI agents <span class="gradient">that ship.</span></h1>
+  <h1>I build AI agents <br><span class="gradient">that ship.</span></h1>
   <p class="lead">I'm a computer scientist in Fredericton, with an Honours degree in AI and Machine Learning from Carleton University. I build agentic AI systems in Python, from multi-agent tools with human approval steps to RAG assistants that cite their sources.</p>
   <div class="actions"><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a><a class="button ghost" href="#projects">See my work</a></div>
 </header>
@@ -104,9 +108,12 @@ Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
 <section id="services">
   <p class="eyebrow">SERVICES</p><h2>What I can do for you</h2>
   <div class="rows">
-    <div class="row"><b>01</b><h3>Spreadsheet and report automation</h3><p>Merging exports, cleaning data and producing the report you now build by hand each week or month.</p></div>
-    <div class="row"><b>02</b><h3>AI for documents and replies</h3><p>Pulling details out of files, answering questions from your own documents with sources shown, and drafting routine replies for a person to approve.</p></div>
-    <div class="row"><b>03</b><h3>Contract engineering</h3><p>Extra hands on retrieval, multi-agent and evaluation work, including forward deployed roles with your customers.</p></div>
+    <div class="row"><b>01</b><h3>AI agents and workflow automation</h3><p>Agents that carry out multi-step tasks with your tools, with a person approving anything risky.</p></div>
+    <div class="row"><b>02</b><h3>Chatbots and knowledge assistants</h3><p>Answers for your staff or customers drawn from your own documents, with sources shown.</p></div>
+    <div class="row"><b>03</b><h3>AI inside your product</h3><p>Adding model features to software you already have: the backend, the API and the deployment.</p></div>
+    <div class="row"><b>04</b><h3>Data, spreadsheet and report automation</h3><p>Cleaning and merging exports, building dashboards and forecasts, and producing the report you now build by hand.</p></div>
+    <div class="row"><b>05</b><h3>AI testing and safety</h3><p>Checking that an AI system answers correctly: test sets, retrieval scoring and prompt injection testing.</p></div>
+    <div class="row"><b>06</b><h3>Contract and forward deployed engineering</h3><p>Extra hands for your team, or working directly with your customers to get an AI system into use.</p></div>
   </div>
   <p class="note">The assessment is free. You get a price and a written scope before any work starts, pay half up front and half on delivery, and I fix faults reported within 30 days.</p>
 </section>

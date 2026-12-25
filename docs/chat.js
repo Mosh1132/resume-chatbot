@@ -32,6 +32,8 @@ form.addEventListener("submit", async function (event) {
     sendButton.disabled = true;
 
     const bubble = addBubble("bot", "");
+    bubble.innerHTML = '<span class="typing" role="status" aria-label="Thinking"><i></i><i></i><i></i></span>';
+    messages.scrollTop = messages.scrollHeight;
 
     try {
         const response = await fetch(`${API_URL}/chat/stream`, {
@@ -49,15 +51,21 @@ form.addEventListener("submit", async function (event) {
         const sources = (response.headers.get("X-Sources") || "").split("|").filter(Boolean);
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
-        bubble.textContent = "";
+        let answer = "";
 
         while (true) {
             const { done, value } = await reader.read();
             if (done) {
                 break;
             }
-            bubble.textContent += decoder.decode(value, { stream: true });
+            answer += decoder.decode(value, { stream: true });
+            if (answer) {
+                bubble.textContent = answer;
+            }
             messages.scrollTop = messages.scrollHeight;
+        }
+        if (!answer) {
+            throw new Error("empty answer");
         }
         if (sources.length && !bubble.textContent.includes("I don't have that information")) {
             const box = document.createElement("div");
@@ -74,7 +82,7 @@ form.addEventListener("submit", async function (event) {
         if (error.message === "rate limited") {
             bubble.textContent = "You're asking quickly. Please wait a minute and try again.";
         } else {
-            bubble.textContent = "Sorry, something went wrong. Please try again.";
+            bubble.textContent = "The assistant is offline right now. Email me at moluwashina@gmail.com and I'll answer.";
         }
     } finally {
         input.disabled = false;
