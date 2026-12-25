@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mosh | AI Engineer</title>
+<title>Mosh | AI automation for businesses</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{--accent:#4f46e5;--pink:#ec4899;--bg:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--card:#f8fafc;--on-accent:#fff;color-scheme:light dark}
@@ -85,24 +85,40 @@ footer .button{background:#0f100e;border-color:#0f100e;color:#f3f3ee} footer a:n
 .more summary::-webkit-details-marker{display:none} .more[open] summary{margin-bottom:22px}
 @media (max-width:820px){.tile,.tile.wide,.tile:nth-last-child(-n+2){grid-column:span 6}}
 .pair{display:grid;gap:18px} .pair h4{margin:0 0 4px;font-size:1.05rem;line-height:1.35}
+.stage h2.story{font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 18px;max-width:none}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.ba>div{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px} .ba h3{margin:0 0 6px;font-size:1rem;color:var(--lime)}
+.ba ul{margin:0;padding-left:18px;font-size:15px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps li{counter-increment:s;border:1px solid var(--border);border-radius:22px;background:var(--card);padding:22px}
+.steps li::before{content:"0" counter(s);font:400 13px ui-monospace,monospace;color:var(--accent)}
+.steps h3{margin:8px 0 6px} .steps p{margin:0;color:var(--muted)}
+@media (max-width:820px){.ba,.steps{grid-template-columns:1fr}}
+h1{line-height:1.08}
+@media (max-width:560px){h1{font-size:8.6vw;line-height:1.2}}
 </style>
 </head>
 <body>
 <nav><a class="logo" href="#">Mosh</a><div class="links"><a href="#services">Services</a><a href="#projects">Work</a></div><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a></nav>
 <div class="wrap">
 <header>
-  <p class="eyebrow">AI ENGINEER · CANADA</p>
-  <h1>I build AI agents <br><span class="gradient">that ship.</span></h1>
-  <p class="lead">I'm a computer scientist in Fredericton, with an Honours degree in AI and Machine Learning from Carleton University. I build agentic AI systems in Python, from multi-agent tools with human approval steps to RAG assistants that cite their sources.</p>
+  <p class="eyebrow">AI AUTOMATION · FREDERICTON, CANADA</p>
+  <h1>I automate the work <br><span class="gradient">that eats your week.</span></h1>
+  <p class="lead">Copying between spreadsheets, answering the same questions, building reports by hand. I build AI agents and Python tools that take that work off your team, for businesses in Canada and the US.</p>
   <div class="actions"><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a><a class="button ghost" href="#projects">See my work</a></div>
 </header>
 
 <div class="stage">
+  <h2 class="story">Example: month-end at a bookkeeping firm</h2>
+  <div class="ba">
+  <div><h3>Before</h3><ul><li>Three bank exports, each with different columns</li><li>Someone copies them into one sheet by hand</li><li>Unclear payments are easy to miss</li></ul></div>
+  <div><h3>After</h3><ul><li>The files are combined by a script</li><li>One table with the same columns throughout</li><li>Unclear payments are flagged for a person to check</li></ul></div>
+  </div>
   <div class="term"><pre id="demo" role="img" aria-label="Three bank exports with different columns turning into one checked table">DATE    PAYEE            CATEGORY      AMOUNT
 Oct 02  Office Depot     Supplies      -84.20
 Oct 05  Client payment   Income      1,200.00
 Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
-  <p><span>Messy exports in, one checked table out. Made-up data.</span><button id="replay" type="button">Replay</button></p>
+  <p><span>A demo with made-up data, not a client result.</span><button id="replay" type="button">Replay</button></p>
 </div>
 <div class="strip" aria-label="Tools I work with"><div><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span><span aria-hidden="true" style="display:contents"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span></span></div></div>
 
@@ -113,11 +129,20 @@ Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
     <div class="row"><b>02</b><h3>Improve</h3><div class="pair"><div><h4>AI inside your product</h4><p>Adding model features to software you already have: the backend, the API and the deployment.</p></div><div><h4>AI testing and safety</h4><p>Checking that an AI system answers correctly: test sets, retrieval scoring and prompt injection testing.</p></div></div></div>
     <div class="row"><b>03</b><h3>Support</h3><div class="pair"><div><h4>Data, spreadsheet and report automation</h4><p>Cleaning and merging exports, building dashboards and forecasts, and producing the report you now build by hand.</p></div><div><h4>Contract and forward deployed engineering</h4><p>Extra hands for your team, or working directly with your customers to get an AI system into use.</p></div></div></div>
   </div>
-  <p class="note">The assessment is free. You get a price and a written scope before any work starts, pay half up front and half on delivery, and I fix faults reported within 30 days.</p>
+  </section>
+
+<section id="how">
+  <p class="eyebrow">HOW IT WORKS</p><h2>Three steps</h2>
+  <ol class="steps">
+    <li><h3>Free assessment</h3><p>Tell me the task. I look at how you do it now and say whether it is worth automating.</p></li>
+    <li><h3>Fixed quote</h3><p>You get a written scope and price before any work starts. Half up front, half on delivery.</p></li>
+    <li><h3>Build and support</h3><p>I build it, test it and hand it over. I fix faults reported within 30 days.</p></li>
+  </ol>
 </section>
 
 <section id="projects">
   <p class="eyebrow">PROJECTS</p><h2>Things I've built</h2>
+  <p class="note" style="margin:-16px 0 28px">I hold an Honours degree in Computer Science (AI and Machine Learning) from Carleton University.</p>
   <div class="tiles"><article class="tile">
   <div class="art a1" aria-hidden="true"><pre>"Hey Iron, log it"
 ▁▃▆█▆▃▁▂▅▇▅▂▁</pre></div>
