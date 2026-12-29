@@ -15,6 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Mosh Oluwashina","url":"https://oluwashina.ca/"},{"@type":"Person","@id":"https://oluwashina.ca/#mosh","name":"Mosh Oluwashina","jobTitle":"AI Engineer","url":"https://oluwashina.ca/","alumniOf":{"@type":"CollegeOrUniversity","name":"Carleton University"},"sameAs":["https://www.linkedin.com/in/mosopefoluwa-oluwashina-9428b6300/","https://github.com/Mosh1132"]},{"@type":"ProfessionalService","@id":"https://oluwashina.ca/#business","name":"Mosh Oluwashina, AI Automation and Python Development","url":"https://oluwashina.ca/","image":"https://oluwashina.ca/og.png","founder":{"@id":"https://oluwashina.ca/#mosh"},"address":{"@type":"PostalAddress","addressLocality":"Fredericton","addressRegion":"NB","addressCountry":"CA"},"areaServed":[{"@type":"Country","name":"Canada"},{"@type":"Country","name":"United States"}]}]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
+a{text-decoration:none} p a,footer a:not(.button){font-weight:600}
 :root{--accent:#4f46e5;--pink:#ec4899;--bg:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--card:#f8fafc;--on-accent:#fff;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0b0d12;--text:#f1f5f9;--muted:#94a3b8;--accent:#818cf8;--border:#232733;--card:#12151c;--on-accent:#0b0d12}}
 *{box-sizing:border-box}
@@ -116,18 +117,33 @@ nav .links{margin-left:auto;margin-right:28px;gap:40px;font-size:15px;font-weigh
 @media (min-width:821px){nav{max-width:880px;margin-top:16px;padding:12px 12px 12px 30px}}
 nav .links a:hover{color:var(--text)}
 nav{background:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+#services{padding-top:56px}
+.pair h4 a{color:var(--text);text-decoration:none}
+.pair h4 a::after{content:" →";color:var(--accent)}
+.pair h4 a:hover{color:var(--accent)}
+.stage{margin-top:96px}
+@media (max-width:820px){#services{padding-top:40px}.stage{margin-top:72px}}
 @media (max-width:560px){h1{font-size:8.6vw;line-height:1.2}}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="#">Mosh</a><div class="links"><a href="#services">Services</a><a href="#projects">Work</a><a href="/blog/">Articles</a></div><details class="menu" onclick="if(event.target.tagName==='A')this.open=false"><summary>Menu</summary><div><a href="#services">Services</a><a href="#how">How it works</a><a href="#projects">Work</a><a href="/blog/">Articles</a><a href="#chat">Ask my resume</a><a href="#contact">Contact</a></div></details><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a></nav>
+<nav><a class="logo" href="#">Mosh</a><div class="links"><a href="#services">Services</a><a href="/work/">Work</a><a href="/blog/">Articles</a></div><details class="menu" onclick="if(event.target.tagName==='A')this.open=false"><summary>Menu</summary><div><a href="#services">Services</a><a href="#how">How it works</a><a href="/work/">Work</a><a href="/blog/">Articles</a><a href="#chat">Ask my resume</a><a href="#contact">Contact</a></div></details><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a></nav>
 <div class="wrap">
 <header>
   <p class="eyebrow">AI AUTOMATION · FREDERICTON, CANADA</p>
   <h1>I automate the work <br><span class="gradient">that eats your week.</span></h1>
   <p class="lead">Copying between spreadsheets, answering the same questions, building reports by hand. I build AI agents and Python tools that take that work off your team, for businesses in Canada and the US.</p>
-  <div class="actions"><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a><a class="button ghost" href="#projects">See my work</a></div>
+  <div class="actions"><a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a><a class="button ghost" href="https://calendar.app.google/A1omwAz7kQpk4cUT6" target="_blank" rel="noopener">Book a free call</a></div>
 </header>
+
+<section id="services">
+  <p class="eyebrow">SERVICES</p><h2>What I can do for you</h2>
+  <div class="rows">
+    <div class="row"><b>01</b><h3>Build</h3><div class="pair"><div><h4><a href="/ai-automation/">AI agents and workflow automation</a></h4><p>Agents that carry out multi-step tasks with your tools, with a person approving anything risky.</p></div><div><h4><a href="/ai-chatbots/">Chatbots and knowledge assistants</a></h4><p>Answers for your staff or customers drawn from your own documents, with sources shown.</p></div></div></div>
+    <div class="row"><b>02</b><h3>Improve</h3><div class="pair"><div><h4><a href="/ai-engineer-contract/">AI inside your product</a></h4><p>Adding model features to software you already have: the backend, the API and the deployment.</p></div><div><h4><a href="/ai-engineer-contract/">AI testing and safety</a></h4><p>Checking that an AI system answers correctly: test sets, retrieval scoring and prompt injection testing.</p></div></div></div>
+    <div class="row"><b>03</b><h3>Support</h3><div class="pair"><div><h4><a href="/spreadsheet-automation/">Data, spreadsheet and report automation</a></h4><p>Cleaning and merging exports, building dashboards and forecasts, and producing the report you now build by hand.</p></div><div><h4><a href="/ai-engineer-contract/">Contract and forward deployed engineering</a></h4><p>Extra hands for your team, or working directly with your customers to get an AI system into use.</p></div></div></div>
+  </div>
+  </section>
 
 <div class="stage">
   <h2 class="story">Example: month-end at a bookkeeping firm</h2>
@@ -141,18 +157,6 @@ Oct 05  Client payment   Income      1,200.00
 Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
   <p><span>A demo with made-up data, not a client result.</span><button id="replay" type="button">Replay</button></p>
 </div>
-<div class="strip" aria-label="Tools I work with"><div><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span><span aria-hidden="true" style="display:contents"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span></span></div></div>
-
-<section id="services">
-  <p class="eyebrow">SERVICES</p><h2>What I can do for you</h2>
-  <div class="rows">
-    <div class="row"><b>01</b><h3>Build</h3><div class="pair"><div><h4>AI agents and workflow automation</h4><p>Agents that carry out multi-step tasks with your tools, with a person approving anything risky.</p></div><div><h4>Chatbots and knowledge assistants</h4><p>Answers for your staff or customers drawn from your own documents, with sources shown.</p></div></div></div>
-    <div class="row"><b>02</b><h3>Improve</h3><div class="pair"><div><h4>AI inside your product</h4><p>Adding model features to software you already have: the backend, the API and the deployment.</p></div><div><h4>AI testing and safety</h4><p>Checking that an AI system answers correctly: test sets, retrieval scoring and prompt injection testing.</p></div></div></div>
-    <div class="row"><b>03</b><h3>Support</h3><div class="pair"><div><h4>Data, spreadsheet and report automation</h4><p>Cleaning and merging exports, building dashboards and forecasts, and producing the report you now build by hand.</p></div><div><h4>Contract and forward deployed engineering</h4><p>Extra hands for your team, or working directly with your customers to get an AI system into use.</p></div></div></div>
-  </div>
-    <p class="note">More detail: <a href="/ai-automation/">AI agents and workflows</a> · <a href="/ai-chatbots/">Chatbots</a> · <a href="/spreadsheet-automation/">Spreadsheet automation</a> · <a href="/ai-engineer-contract/">Contract engineering</a></p>
-  </section>
-
 <section id="how">
   <p class="eyebrow">HOW IT WORKS</p><h2>Three steps</h2>
   <ol class="steps">
@@ -197,6 +201,8 @@ Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
   <div class="body"><h3>Stroke Prediction</h3><p>A team project on class imbalance in a rare-event medical dataset.</p><p class="stat">Recall ~0.80 to 0.85, precision ~0.12 to 0.14</p>
   <ul><li>R</li><li>evaluation</li></ul><a class="go" href="https://github.com/Mosh1132/stroke-prediction-r" target="_blank" rel="noopener">View on GitHub</a></div>
 </article></div></details>
+<div class="strip" aria-label="Tools I work with"><div><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span><span aria-hidden="true" style="display:contents"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>OpenAI API</span><span>Pinecone</span><span>ChromaDB</span><span>Docker</span><span>Cloud Run</span><span>pytest</span><span>SQL</span></span></div></div>
+
 </section>
 
 <section id="chat">
@@ -214,6 +220,7 @@ Oct 09  Unknown vendor   CHECK THIS    -46.00</pre></div>
 <footer id="contact">
   <h2>Have a task that eats hours every month?</h2>
   <a class="button" href="mailto:moluwashina@gmail.com?subject=A%20task%20I%20want%20to%20automate">Describe your task</a>
+  <a class="button" href="https://calendar.app.google/A1omwAz7kQpk4cUT6" target="_blank" rel="noopener">Book a free call</a>
   <small>Mosh Oluwashina · <a href="mailto:moluwashina@gmail.com">moluwashina@gmail.com</a> · <a href="https://www.linkedin.com/in/mosopefoluwa-oluwashina-9428b6300/">LinkedIn</a> · <a href="https://github.com/Mosh1132">GitHub</a> · <a href="Oluwashina_Resume.pdf" download>Resume</a></small>
 </footer>
 </div>
