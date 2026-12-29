@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combine Bank CSV Exports With Different Columns | Mosh</title>
+<meta name="description" content="A short Python script that merges bank and card CSV exports with different columns, handles overlapping downloads and checks the result against statement balances.">
+<link rel="canonical" href="https://oluwashina.ca/blog/combine-bank-exports/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Combine Bank CSV Exports With Different Columns | Mosh">
+<meta property="og:description" content="A short Python script that merges bank and card CSV exports with different columns, handles overlapping downloads and checks the result against statement balances.">
+<meta property="og:url" content="https://oluwashina.ca/blog/combine-bank-exports/">
+<meta property="og:image" content="https://oluwashina.ca/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Combining bank exports that all use different columns", "description": "A short Python script that merges bank and card CSV exports with different columns, handles overlapping downloads and checks the result against statement balances.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://oluwashina.ca/blog/combine-bank-exports/", "url": "https://oluwashina.ca/blog/combine-bank-exports/", "image": "https://oluwashina.ca/og.png", "author": {"@type": "Person", "@id": "https://oluwashina.ca/#mosh", "name": "Mosh Oluwashina", "url": "https://oluwashina.ca/"}}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/service.css">
+<link rel="stylesheet" href="/pages.css">
+<style>article h1{margin-top:0}article h3{font:600 14px ui-monospace,Menlo,Consolas,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:13px;line-height:1.55}code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/">Mosh</a><div class="links"><a href="/#services">Services</a><a href="/work/">Work</a><a href="/blog/">Articles</a></div><details class="menu"><summary>Menu</summary><div><a href="/">Home</a><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/blog/">Articles</a><a href="/#chat">Ask my resume</a><a href="/#contact">Contact</a></div></details><a class="button" href="/#contact">Describe your task</a></nav>
+<main><article>
+<p class="eyebrow">SPREADSHEET AUTOMATION · DECEMBER 29, 2026</p>
+<h1>Combining bank exports that all use different columns</h1>
+<p class="lead">One bank gives you a signed Amount column. Another splits money into Withdrawals and Deposits. Your card shows purchases as positive numbers. And two downloads of the same account overlap. Here is a small Python script that handles all four and then checks itself against your statements.</p>
+
+<p>Lining up the columns is the easy part. The harder mistakes to spot are these: a charge counted twice, a real charge deleted as a "duplicate", or a purchase that shows up as income. So I built the script around one test for each account: opening balance plus every transaction must equal the closing balance.</p>
+
+<h2>The test files</h2>
+<p>All the names, amounts and balances below are made up. Copy each block into a file with the name shown. The part of the filename before the underscore is the account.</p>
+<h3>chequing_nov18.csv</h3><pre><code>Date,Description,Amount
+11/02/2026,CLIENT PAYMENT INV 104,1200.00
+11/03/2026,OFFICE RENT,-950.00
+11/17/2026,PARKING METER 4417,-3.50
+11/17/2026,PARKING METER 4417,-3.50</code></pre><h3>chequing_dec01.csv</h3><pre><code>Date,Description,Amount
+11/17/2026,PARKING METER 4417,-3.50
+11/17/2026,PARKING METER 4417,-3.50
+11/24/2026,HYDRO BILL,-88.40</code></pre><h3>savings_nov.csv</h3><pre><code>Account ending 0000
+Exported 01/12/2026
+
+Transaction Date,Details,Withdrawals,Deposits
+04/11/2026,TRANSFER IN,,500.00
+12/11/2026,SERVICE FEE,4.00,</code></pre><h3>card_nov.csv</h3><pre><code>Posted,Merchant,Amount
+2026-11-05,PRINTER PAPER,42.99
+2026-11-20,PAYMENT RECEIVED,-100.00</code></pre>
+<p>The two chequing files overlap on November 17, when there were two identical $3.50 parking charges. Both are real. The savings file has two lines of text above its header and writes dates day first.</p>
+
+<h2>The script</h2>
+<p>Save this as <code>merge.py</code> in a folder with those four files and no other CSVs, then run <code>python merge.py</code>. It needs Python 3.10 or newer and nothing else to install.</p>
+<pre><code>import csv
+from collections import Counter
+from datetime import datetime
+from decimal import Decimal
+from pathlib import Path
+
+# One entry per bank layout: column names, date format, sign.
+LAYOUTS = [
+    {"date": "Date", "text": "Description", "fmt": "%m/%d/%Y",
+     "amount": "Amount", "sign": 1},
+    {"date": "Transaction Date", "text": "Details", "fmt": "%d/%m/%Y",
+     "out": "Withdrawals", "in": "Deposits"},
+    {"date": "Posted", "text": "Merchant", "fmt": "%Y-%m-%d",
+     "amount": "Amount", "sign": -1},  # card shows charges as positive
+]
+
+# Balances copied from the statements. Money owed on a card is negative.
+BALANCES = {  # account: (opening, closing)
+    "chequing": ("2000.00", "2154.60"),
+    "savings": ("1000.00", "1496.00"),
+    "card": ("-100.00", "-42.99"),
+}
+
+def money(text):
+    text = text.strip().replace("$", "").replace(",", "")
+    return Decimal(text or "0")
+
+def read(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    for i, header in enumerate(rows):
+        for layout in LAYOUTS:
+            cols = [layout[k] for k in ("date", "text", "amount", "out", "in")
+                    if k in layout]
+            if set(cols) &lt;= set(header):
+                return [convert(dict(zip(header, r)), layout)
+                        for r in rows[i + 1:] if r]
+    raise SystemExit(f"{path.name}: unknown layout, add it to LAYOUTS")
+
+def convert(row, layout):
+    day = datetime.strptime(row[layout["date"]], layout["fmt"]).date()
+    text = " ".join(row[layout["text"]].split()).upper()
+    if "amount" in layout:
+        amount = money(row[layout["amount"]]) * layout["sign"]
+    else:
+        amount = money(row[layout["in"]]) - abs(money(row[layout["out"]]))
+    return (day, text, amount)
+
+accounts = {}
+for path in sorted(Path(".").iterdir()):
+    if path.suffix.lower() != ".csv" or path.name == "combined.csv":
+        continue
+    name = path.stem.split("_")[0]  # chequing_dec01.csv -&gt; chequing
+    # | keeps the highest count of each row seen in any ONE file
+    accounts[name] = accounts.get(name, Counter()) | Counter(read(path))
+
+with open("combined.csv", "w", newline="", encoding="utf-8") as f:
+    out = csv.writer(f)
+    out.writerow(["account", "date", "description", "amount"])
+    for name, counts in accounts.items():
+        for day, text, amount in sorted(counts.elements()):
+            out.writerow([name, day, text, amount])
+
+for name in sorted(set(accounts) | set(BALANCES)):
+    if name not in accounts or name not in BALANCES:
+        print(f"{name}: NOT CHECKED, match file names to BALANCES")
+        continue
+    counts = accounts[name]
+    opening, closing = map(Decimal, BALANCES[name])
+    gap = closing - (opening + sum(t[2] for t in counts.elements()))
+    print(f"{name}: {counts.total()} rows,",
+          "balances" if gap == 0 else f"OFF by {gap}")</code></pre>
+<p>This is what it printed for me:</p>
+<pre><code>card: 2 rows, balances
+chequing: 5 rows, balances
+savings: 2 rows, balances</code></pre>
+<p>It also writes <code>combined.csv</code>, with one row per transaction under the columns account, date, description and amount. Money in is positive and money out is negative, for every account. A transfer between your own accounts shows up once in each, so don't count the incoming side as sales.</p>
+
+<h2>Why remove-duplicates is the wrong tool</h2>
+<p>If you stack the two chequing files and keep everything, the overlap is counted twice and the account is off by $7.00. If you then remove repeated rows, one of the two real parking charges goes too. I changed the script to do exactly that, and it reported:</p>
+<pre><code>chequing: 4 rows, OFF by -3.50</code></pre>
+<p>The rule that works on these files is to count each row inside each file, then keep the <em>highest</em> count found in any one file. Two parking charges in the first download and two in the second means two charges, not four and not one. Python's <code>Counter</code> does this with the <code>|</code> operator, which <a href="https://docs.python.org/3/library/collections.html#collections.Counter">returns the maximum of the two counts</a>.</p>
+<p>The rule has a blind spot: if two real, identical charges never appear together in any one file, only one survives. I tested this by deleting one parking row from each chequing file. The script kept only one and printed the same <code>OFF by -3.50</code> line. It cannot know the two rows were different purchases, but the balance check told me something was missing. To avoid it, make sure at least one export covers each day in full.</p>
+<p>It can also go wrong the other way. If your bank rewords a description between two downloads, for example when a pending charge posts, the two versions will not match and both are kept. That also shows up as a gap in the balance.</p>
+
+<h2>Changing it for your banks</h2>
+<p>Open one export from each bank and add or edit an entry in <code>LAYOUTS</code> using its column names, spelled exactly as they appear. If a file matches none of them, the script stops and names the file. It expects plain UTF-8 text, only transaction rows below the header, and negative amounts written with a minus sign, so a totals line at the bottom or an amount like (4.00) will stop it with an error.</p>
+<ul>
+<li><b>File names.</b> Name each file <code>account_anything.csv</code>, such as <code>visa_jan.csv</code>, and give each account a line in <code>BALANCES</code> under the same name, here <code>visa</code>.</li>
+<li><b>Date format.</b> Do not guess from a date like 04/11. Find a transaction with a day above 12, or compare one line with the statement. The wrong format can read 04/11 as April 11 without any error.</li>
+<li><b>Sign.</b> Find one purchase you recognise. If it is positive in a single Amount column, set <code>sign</code> to <code>-1</code>.</li>
+<li><b>Same headers, different rules.</b> The script picks a layout by column names alone. If two banks use identical headers but different date formats or signs, you need to choose the layout by account instead.</li>
+<li><b>Balances.</b> Use the opening and closing balances for the same period as your exports. Rows outside that period will make the check fail. For a card, enter the amount you owe as a negative number: $100 owing is <code>-100.00</code>.</li>
+</ul>
+<p>The <code>utf-8-sig</code> setting is there because some programs put an invisible mark at the start of a file, which would otherwise become part of the first column name. <a href="https://docs.python.org/3/library/codecs.html#module-encodings.utf_8_sig">This encoding skips it</a>. Amounts use <code>Decimal</code> because ordinary floating point numbers <a href="https://docs.python.org/3/library/decimal.html">cannot store many cent values exactly</a>, and a balance check needs exact equality.</p>
+
+<h2>What "balances" does not prove</h2>
+<p>A matching total means the amounts add up. It says nothing about dates, so a swapped day and month will pass. It does not check descriptions, and two mistakes of equal size in opposite directions would cancel. Before you rely on a new layout, pick a few lines from each account and compare them with the statement by eye. Do it again if a bank changes its export.</p>
+<p>If the check fails, search your statement and <code>combined.csv</code> for the amount of the gap: a row missing from one, or listed twice, is a likely cause. Then try half the gap, because one row with a flipped sign puts you off by twice its amount. If nothing matches, check the <code>sign</code> setting and look for more than one bad row.</p>
+<p>If you would rather have this built around your own exports, that is part of my <a href="/spreadsheet-automation/">spreadsheet and report automation</a> work.</p>
+</article></main>
+<footer><h2>Have a task in mind?</h2><a class="button" href="/#contact">Describe your task</a> <a class="button" href="https://calendar.app.google/A1omwAz7kQpk4cUT6" target="_blank" rel="noopener">Book a free call</a><small>Mosh Oluwashina · <a href="/">Home</a></small></footer>
+</div>
+</body>
+</html>
