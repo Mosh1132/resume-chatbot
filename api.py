@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from resume_chatbot.rag import ask, ask_stream, get_docs, get_sources, classifier
+from resume_chatbot.routing import might_be_about_future
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import HTTPException, Request
@@ -51,7 +52,7 @@ def chat_stream(request: ChatRequest, http_request: Request):
     history = session.setdefault(request.session_id, [])
     # search the knowledge base while the classifier runs, instead of after it
     docs_future = pool.submit(get_docs, request.question)
-    label = classifier(request.question)
+    label = classifier(request.question) if might_be_about_future(request.question) else "now"
     print("LABEL:", repr(label), "| QUESTION:", request.question)
     if label == "future":
         reply = "Anticipate 🔜"

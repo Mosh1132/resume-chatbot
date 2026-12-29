@@ -52,6 +52,8 @@ llm = ChatOpenAI(
     max_tokens=200,
     reasoning_effort="none"
 )
+HISTORY_LIMIT = 4  # past exchanges sent with each question
+
 def get_docs(query):
     return retriever.invoke(query)
 
@@ -68,7 +70,7 @@ def ask(query, history):
     relevant_docs = retriever.invoke(query)
     context = "\n\n".join([doc.page_content for doc in relevant_docs])
 
-    history_text = "\n".join([f"'user': {q}, 'assistant': {a}" for q, a in history])
+    history_text = "\n".join([f"'user': {q}, 'assistant': {a}" for q, a in history[-HISTORY_LIMIT:]])
 
     prompt = f"""
         You are an AI assistant that answers recruiters' questions about Mosh Oluwashina.
@@ -94,7 +96,7 @@ def ask(query, history):
 
 def ask_stream(query, history, docs):
     context = "\n\n".join([doc.page_content for doc in docs])
-    history_text = "\n".join([f"'user': {q}, 'assistant': {a}" for q, a in history])
+    history_text = "\n".join([f"'user': {q}, 'assistant': {a}" for q, a in history[-HISTORY_LIMIT:]])
 
     prompt = f"""
        You are an AI assistant on Mosh Oluwashina's portfolio site. You answer recruiters' questions about Mosh, 

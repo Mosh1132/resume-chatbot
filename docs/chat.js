@@ -1,6 +1,8 @@
 const API_URL = location.hostname === "localhost"
     ? "http://127.0.0.1:8080"
     : "https://resume-chatbot-612795367728.us-central1.run.app";
+// Wake the server while the visitor reads, so the first question isn't slowed by a cold start.
+fetch(API_URL, { mode: "no-cors" }).catch(function () {});
 const sessionId = crypto.randomUUID();
 const messages = document.getElementById("messages");
 const form = document.getElementById("chat-form");
