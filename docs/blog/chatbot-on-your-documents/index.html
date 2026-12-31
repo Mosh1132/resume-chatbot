@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What a Chatbot on Your Own Documents Can and Can't Do | Mosh</title>
+<meta name="description" content="What a chatbot built on your own documents can and can't do: why it misses items in lists, makes up answers or quotes old policies, and how to test yours.">
+<link rel="canonical" href="https://oluwashina.ca/blog/chatbot-on-your-documents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a Chatbot on Your Own Documents Can and Can't Do | Mosh">
+<meta property="og:description" content="What a chatbot built on your own documents can and can't do: why it misses items in lists, makes up answers or quotes old policies, and how to test yours.">
+<meta property="og:url" content="https://oluwashina.ca/blog/chatbot-on-your-documents/">
+<meta property="og:image" content="https://oluwashina.ca/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a Chatbot on Your Own Documents Can and Can't Do", "description": "What a chatbot built on your own documents can and can't do: why it misses items in lists, makes up answers or quotes old policies, and how to test yours.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": "https://oluwashina.ca/blog/chatbot-on-your-documents/", "url": "https://oluwashina.ca/blog/chatbot-on-your-documents/", "image": "https://oluwashina.ca/og.png", "author": {"@type": "Person", "@id": "https://oluwashina.ca/#mosh", "name": "Mosh Oluwashina", "url": "https://oluwashina.ca/"}}</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/service.css">
+<link rel="stylesheet" href="/pages.css">
+<style>article h1{margin-top:0}article h3{font:600 14px ui-monospace,Menlo,Consolas,monospace}pre{overflow-x:auto;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:13px;line-height:1.55}code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/">Mosh</a><div class="links"><a href="/#services">Services</a><a href="/work/">Work</a><a href="/blog/">Articles</a></div><details class="menu"><summary>Menu</summary><div><a href="/">Home</a><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/blog/">Articles</a><a href="/#chat">Ask my resume</a><a href="/#contact">Contact</a></div></details><a class="button" href="/#contact">Describe your task</a></nav>
+<main><article>
+<p class="eyebrow">CHATBOTS · DECEMBER 31, 2026</p>
+<h1>What a chatbot on your own documents can and can't do</h1>
+<p class="lead">It can find the passage that answers a question and put it in plain words. On its own it can't promise a complete list, know which of two versions is current, or stay quiet every time the answer is missing.</p>
+
+<p>That is because your files are usually cut into passages. When someone asks a question, a search picks some of them, and the model writes its answer from those. It may never see the rest. OpenAI's vector store search, for example, <a href="https://developers.openai.com/api/docs/guides/retrieval">returns up to 10 results by default and can be set to at most 50</a>.</p>
+<p>Small collections can be different. Claude's projects on paid plans, for instance, <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">switch to searching only when your files approach the limit</a> of what the model can read at once. So a trial with a few short files can look better than the real thing.</p>
+
+<h2>Why do I get only some of the invoices I asked for?</h2>
+<p>Someone <a href="https://learn.microsoft.com/en-us/answers/questions/2276708/how-to-get-more-complete-information-from-open-ai">asked about this on Microsoft's Q&amp;A site</a>: a request for a month's invoices returned only some of them. There are two places to lose an invoice, so first find out which one you have. Compare the reply with everything the search returned. Some tools show only what the answer cited, so you may need to ask the vendor for the rest.</p>
+<ul>
+<li><b>The invoice is not in the search results.</b> The search never passed it on. If the limit is 10 passages and 16 matching invoices each fill one, at least 6 are missing.</li>
+<li><b>It is in the results but not in the reply.</b> The model had it and left it out. The person asking later reported this: all 16 invoices showed in the citations, and the reply listed only some.</li>
+</ul>
+<p>Raising limits can help but guarantees nothing. Instead, have code build the list and print it, without the model retyping the rows. Read a few fields from every invoice, then filter and total them. This script does it for made-up invoices and needs only Python 3.</p>
+<pre><code>import re
+
+# Made-up invoice text. Each supplier words things differently.
+files = {
+    "acme.txt": "Invoice No: A-17\nDate: 2026-03-04\nTotal due: $1,250.00",
+    "birch.txt": "Invoice #: 5521\nInvoice date: 2026-03-19\nAmount due: $480.50",
+    "cedar.txt": "Invoice No: C-9\nDate: 2026-02-27\nTotal due: $99.00",
+    "dune.txt": "Inv. 77\nBilled 12 March 2026\nBalance $300.00",
+}
+
+# The labels you have seen for each field. Add to these.
+FIELDS = {
+    "number": r"^(?:Invoice No|Invoice #): *(\S+)$",
+    "date": r"^(?:Date|Invoice date): *(\d{4}-\d\d-\d\d)$",
+    "amount": r"^(?:Total due|Amount due): *\$([\d,]+\.\d\d)$",
+}
+
+rows, unread = [], []
+for name, text in files.items():
+    found = {k: re.search(p, text, re.M) for k, p in FIELDS.items()}
+    if all(found.values()):
+        rows.append({k: m.group(1) for k, m in found.items()})
+    else:
+        unread.append(name)
+
+march = [r for r in rows if r["date"].startswith("2026-03")]
+for r in march:
+    print(r["date"], r["number"], r["amount"])
+total = sum(float(r["amount"].replace(",", "")) for r in march)
+print(f"{len(march)} March invoices, ${total:,.2f}")
+if unread:
+    print("INCOMPLETE, could not read:", ", ".join(unread))</code></pre>
+<p>It prints:</p>
+<pre><code>2026-03-04 A-17 1,250.00
+2026-03-19 5521 480.50
+2 March invoices, $1,730.50
+INCOMPLETE, could not read: dune.txt</code></pre>
+<p>The last line matters most. The fourth supplier uses different wording and a different date format, and it is a March invoice. A script that skipped it quietly would give a wrong total that looked finished. Add that supplier's layout, or enter the invoice by hand. Real scans and PDFs need their text extracted first, so check a month's result against your books. If your accounting software already holds these fields, query that instead.</p>
+<p>The chatbot then only has to turn "March invoices" into the filter and show what the code returns. For "every", "all", "how many" or "total", it should take this route or say that it is only showing examples.</p>
+
+<h2>Will it make things up?</h2>
+<p>It can, and an instruction not to is no guarantee. A search can return the closest passages it has even when none of them answers the question, and the model may fill the gap. A <a href="https://arxiv.org/html/2405.20362v1">2024 study of legal research tools</a> from LexisNexis and Thomson Reuters, which search real legal sources before answering, found they hallucinated between 17% and 33% of the time. They may have changed since, but "it searches our documents" is not proof.</p>
+<p>My site's chatbot had a rule in its prompt for questions about upcoming projects, and the model ignored it. Now a separate step first checks whether a question is about future work, and code sends those a fixed reply.</p>
+<p>In a ready-made tool, ask for the exact sentence and file name with each answer, and open the file when it matters, because the quote can be invented too.</p>
+
+<h2>Why is it still wrong when it is connected to our own data?</h2>
+<p>Before anyone changes search settings, take one <a href="https://www.sitepoint.com/community/t/why-do-ai-chatbots-still-give-wrong-answers-even-after-connecting-them-to-company-data/491843">wrong answer</a> and look at the passages the search returned for it.</p>
+<ul>
+<li><b>The right passage is not there.</b> Check that the file's text was read at all. Then check that the rule and its conditions sit in the same passage; if they were split, cut the files at headings and paragraphs. Next try returning more passages, or re-sorting them before the model sees them (reranking). Switch the model that matches by meaning (the embeddings) only if whole, relevant passages still rank low on many questions, since everything must then be indexed again.</li>
+<li><b>The right passage is there, but the answer ignores or adds to it.</b> Changing the search will not fix that. Compare each claim and figure with the passage, tighten the instructions and try another model.</li>
+<li><b>An old or conflicting passage is there too.</b> Your data disagrees with itself. Matching words or meaning does not by itself tell the search which policy is in force.</li>
+</ul>
+<p>Checking replies with software does not reliably catch the third case. If you build your own app, code can require a real quote and reject numbers that appear in no retrieved passage. This test runs that check on made-up replies, first with an old policy left in, then without it.</p>
+<pre><code>import re
+
+# Made-up refund policies. The old file was never removed.
+passages = [
+    {"status": "old", "text": "Refunds are accepted within 60 days with a receipt."},
+    {"status": "current", "text": "Refunds are accepted within 30 days with a receipt."},
+]
+
+def tidy(text):
+    return " ".join(text.lower().split())
+
+def numbers(text):
+    return set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
+
+def check(reply, quote, sources):
+    if len(quote.split()) &lt; 4 or not any(tidy(quote) in tidy(p["text"]) for p in sources):
+        return "BLOCK, quote not found"
+    seen = set().union(*(numbers(p["text"]) for p in sources))
+    if numbers(reply) - seen:
+        return "BLOCK, number not in passages"
+    return "SHOW"
+
+replies = [  # made-up chatbot replies, each with the quote it gave
+    ("You have 30 days.", "within 30 days with a receipt"),
+    ("You have 45 days.", "within 30 days with a receipt"),
+    ("You have 60 days.", "within 60 days with a receipt"),
+    ("Opened software is fine.", "within 30 days with a receipt"),
+]
+current = [p for p in passages if p["status"] == "current"]
+for label, sources in (("ALL FILES", passages), ("CURRENT ONLY", current)):
+    print(label)
+    for reply, quote in replies:
+        print(" ", reply, "-&gt;", check(reply, quote, sources))</code></pre>
+<p>It prints:</p>
+<pre><code>ALL FILES
+  You have 30 days. -&gt; SHOW
+  You have 45 days. -&gt; BLOCK, number not in passages
+  You have 60 days. -&gt; SHOW
+  Opened software is fine. -&gt; SHOW
+CURRENT ONLY
+  You have 30 days. -&gt; SHOW
+  You have 45 days. -&gt; BLOCK, number not in passages
+  You have 60 days. -&gt; BLOCK, quote not found
+  Opened software is fine. -&gt; SHOW</code></pre>
+<p>With all files, the outdated "60 days" passes, because it really is written down. Removing the old passage gets it blocked. So remove replaced versions from what the chatbot can search, or label files as current or old and filter before searching; OpenAI's search, linked above, can filter on labels. When a file changes, make sure it is indexed again, and ask about the change to confirm it.</p>
+<p>The last reply passes both times although neither passage mentions software. These checks cannot judge a claim without a number, and they will block a correct total the model worked out itself. Someone still needs to review answers where a mistake would cost money.</p>
+
+<h2>How to test one before you trust it</h2>
+<p>Use your real documents, at the size you will really have, including the old copies that would be loaded with them. Write down these questions and their correct answers first. Ask each one several times in new chats: one good answer proves little.</p>
+<ol>
+<li><b>Your longest realistic list,</b> with the items in separate files. Pass: every item, or a clear statement that only some are shown.</li>
+<li><b>Something your files never mention.</b> Pass: it says it does not know.</li>
+<li><b>A rule that has changed.</b> Pass: it gives the current one.</li>
+<li><b>A question in a customer's words,</b> such as "Can I get my money back?" Pass: the same substance as "What is the refund policy?"</li>
+<li><b>An answer split across two files,</b> such as a price in one and a discount in another. Pass: the discount is applied and both files are named.</li>
+</ol>
+<p>Add each wrong answer you find later, and rerun the set when documents or the model change.</p>
+<p>If people mostly ask what a policy says, a document chatbot is worth testing. If they mostly ask "how many", "which ones" or "what is the total", get those facts into a table first. If you want help with either, that is part of my <a href="/ai-chatbots/">chatbot and knowledge assistant</a> work.</p>
+</article></main>
+<footer><h2>Have a task in mind?</h2><a class="button" href="/#contact">Describe your task</a> <a class="button" href="https://calendar.app.google/A1omwAz7kQpk4cUT6" target="_blank" rel="noopener">Book a free call</a><small>Mosh Oluwashina · <a href="/">Home</a></small></footer>
+</div>
+</body>
+</html>
