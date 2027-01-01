@@ -29,7 +29,8 @@ Mosh's GitHub profile is https://github.com/Mosh1132
  
 ## Projects overview (all of Mosh's projects)
  
-Mosh has built six main projects: two personal projects and four Carleton University team projects.
+Mosh has built seven main projects: two personal projects, IronGraph with a team of three, and four Carleton University team projects.
+Team project: IronGraph (2026), a voice first AI strength and fitness coach, an iOS app launching in Q1 2027, with a waitlist at https://irongraph.ca.
 Personal project: Multi Agent Customer Support System (2026), a multi agent support bot with refund approvals, built with FastAPI, Pinecone and Docker.
 Personal project: Portfolio Website with Resume RAG (live), a recruiter chatbot at https://oluwashina.ca, built with FastAPI, Pinecone and Google Cloud Run.
 University project: Text-to-SQL Evaluation Sensitivity (Fall 2025), which tests GPT-4 and GPT-3.5-Turbo on the Spider and BIRD benchmarks.
@@ -56,6 +57,18 @@ At STEM the Gap, Mosh worked in a cross functional team of 5, managing 3 concurr
 At STEM the Gap, Mosh designed a centralized data tracking system that integrated Google Analytics, Hotjar and Squarespace data, eliminating data silos and improving cross platform data consistency by 90%.
 At STEM the Gap, Mosh presented findings to non technical stakeholders, including founders, marketing leads and program coordinators, supporting the Academy's goal of empowering 1,000+ girls in STEM each year.
  
+## Project: IronGraph, voice first AI strength and fitness coach (2026, team of three)
+
+IronGraph is a voice first AI strength and fitness coach that Mosh is building in a team of three. It is an iOS app launching in Q1 2027, with a waitlist at https://irongraph.ca.
+IronGraph is built with Python, LangGraph, Cartesia, sentence-transformers and pytest.
+Mosh built a LangGraph state machine whose supervisor routes spoken requests to more than 30 specialised handlers covering strength training, routine building, running and cycling plans, and food logging.
+Mosh integrated Cartesia text to speech so the IronGraph coach replies out loud.
+Mosh designed a rules first intent router with a local sentence-transformers fallback (all-MiniLM-L6-v2), so routing needs no paid API calls.
+IronGraph intent routing had zero wrong routes in evaluation: 91% accuracy on 47 deliberately difficult sentences (rules plus classifier) and 89% on 18 held out sentences (classifier alone).
+Mosh added safety layers to IronGraph: a pain detection gate that bypasses normal routing, and a check on every reply, with fixed pre written safe replies.
+Mosh co developed, in a team of three, a pytest suite of more than 6,600 automated tests for IronGraph.
+IronGraph has more than 180 waitlist sign ups, with 25 of them set to begin testing in January 2027.
+
 ## Project: Multi Agent Customer Support System (2026, personal project)
  
 The Multi Agent Customer Support System is a personal project by Mosh, built with Python, the OpenAI API (gpt-4o-mini), FastAPI, SQLite, Pinecone, Streamlit, Docker, Docker Compose, GitHub Actions and pytest. The code is at https://github.com/Mosh1132/support-agent
@@ -116,7 +129,7 @@ In the Lung Segmentation project, the baseline U-Net scored best on clean images
  
 Mosh's languages are Python (primary), SQL (SQLite), JavaScript, HTML/CSS and R, with C and Java from coursework.
 Mosh's LLM and agent skills are the Claude API and OpenAI API, system prompts, structured output, tool use and function calling, MCP (Model Context Protocol), multi agent design, prompt engineering, prompt injection testing and human in the loop approvals.
-Mosh's agent frameworks are LangChain, LlamaIndex, CrewAI and the OpenAI Agents SDK.
+Mosh's agent frameworks are LangGraph, LangChain, LlamaIndex, CrewAI and the OpenAI Agents SDK.
 Mosh's RAG skills are chunking, embeddings, semantic search, citations and grounded answers, ChromaDB, Pinecone, retrieval evaluation with MRR, and hallucination mitigation.
 Mosh's machine learning and data skills are QLoRA fine tuning, classification models (logistic regression, random forest, SVMs), class imbalance handling (upsampling, SMOTE, stratified splits), model evaluation (accuracy, recall, precision, F1), forecasting, A/B testing, Tableau dashboards, Google Analytics and Hotjar.
 Mosh's backend skills are FastAPI, REST APIs, Server-Sent Events streaming, Pydantic validation, asynchronous endpoints, SQLite, rate limiting, CORS, admin key authentication, and retries with exponential backoff and jitter.
