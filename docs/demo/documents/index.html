@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Receipt reading example | Mosh</title>
+<meta name="claude:search" content="An illustration of a tool that reads receipts into a table and flags problems. It shows four made-up receipts, the details pulled from them, and flags for a missing total, a blurry scan and a possible duplicate.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/service.css">
+<link rel="stylesheet" href="/pages.css">
+<style>
+:root{--accent:#3d35d6;--bg:#f3f3ee;--text:#0f100e;--muted:#5b5f57;--border:#d9dacf;--card:#fbfbf8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--accent:#b4a9ff;--bg:#0e0f0d;--text:#f2f3ec;--muted:#a3a89b;--border:#2a2c26;--card:#171814}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 48px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0 14px}
+h2{font-size:1.4rem;margin:40px 0 14px}
+.lead{color:var(--muted);font-size:1.1rem}
+.note{display:inline-block;background:#c9f63f;color:#0f100e;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+figure{margin:0}
+.paper{background:#fff;color:#222;border:1px solid var(--border);border-radius:6px;padding:12px;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:176px}
+.paper b,.paper small{display:block;text-align:center} .paper small{margin-bottom:8px;font-size:11px}
+.r{display:flex;justify-content:space-between;gap:6px}
+.torn{clip-path:polygon(0 0,100% 0,100% 88%,88% 94%,74% 87%,60% 95%,45% 88%,30% 96%,15% 89%,0 94%)}
+.blur b,.blur small,.blur .r{filter:blur(2.6px)}
+.tilt{transform:rotate(2deg)}
+figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--border)}
+.flag{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:600;font-size:13px}
+.ok{background:#d8f5a2;color:#1e3a00} .warn{background:#ffd9a8;color:#5a2e00}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+thead{display:none} table,tbody,tr,td{display:block} tr{padding:8px 0;border-top:1px solid var(--border)}
+td{border:0;padding:3px 12px;display:flex;justify-content:space-between;gap:12px} td::before{content:attr(data-l);color:var(--muted)}}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="/">Mosh</a><div class="links"><a href="/#services">Services</a><a href="/work/">Work</a><a href="/blog/">Articles</a></div><details class="menu"><summary>Menu</summary><div><a href="/">Home</a><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/blog/">Articles</a><a href="/#contact">Contact</a></div></details><a class="button" href="/#contact">Describe your task</a></nav>
+<main>
+<span class="note" style="margin-top:32px">Illustration with made-up receipts. Not a live tool or client work.</span>
+<h1>Receipts in, a checked table out</h1>
+<p class="lead">This shows what a document tool I can build for you would do. It reads each receipt, pulls out the details and flags anything your team should look at.</p>
+<h2>1. What goes in</h2>
+<div class="grid"><figure><div class='paper '><b>Example Hardware</b><small>Dec 3, 2026</small><div class='r'><span>Deck screws</span><span>42.00</span></div><div class='r'><span>Wood glue</span><span>18.50</span></div><div class='r'><span>HST 15%</span><span>9.08</span></div><div class='r'><span>TOTAL</span><span>69.58</span></div></div><figcaption>scan-01.jpg</figcaption></figure><figure><div class='paper torn'><b>Example Office Supply</b><small>Dec 9, 2026</small><div class='r'><span>Printer paper</span><span>24.00</span></div><div class='r'><span>Pens</span><span>11.99</span></div><div class='r'><span>HST 15%</span><span>5.40</span></div></div><figcaption>scan-02.jpg</figcaption></figure><figure><div class='paper blur'><b>Example Fuel</b><small>Dec 14, 2026</small><div class='r'><span>Fuel</span><span>50.00</span></div><div class='r'><span>HST 15%</span><span>7.50</span></div><div class='r'><span>TOTAL</span><span>57.50</span></div></div><figcaption>scan-03.jpg</figcaption></figure><figure><div class='paper tilt'><b>Example Hardware</b><small>Dec 3, 2026</small><div class='r'><span>Deck screws</span><span>42.00</span></div><div class='r'><span>Wood glue</span><span>18.50</span></div><div class='r'><span>HST 15%</span><span>9.08</span></div><div class='r'><span>TOTAL</span><span>69.58</span></div></div><figcaption>scan-04.jpg</figcaption></figure></div>
+<h2>2. What comes out</h2>
+<table><thead><tr><th>File</th><th>Supplier</th><th>Date</th><th>Before tax</th><th>Tax</th><th>Total</th><th>Check</th></tr></thead><tbody><tr><td data-l='File'>scan-01.jpg</td><td data-l='Supplier'>Example Hardware</td><td data-l='Date'>2026-12-03</td><td data-l='Before tax'>60.50</td><td data-l='Tax'>9.08</td><td data-l='Total'>69.58</td><td data-l='Check'><span class='flag ok'>Ready to check</span></td></tr><tr><td data-l='File'>scan-02.jpg</td><td data-l='Supplier'>Example Office Supply</td><td data-l='Date'>2026-12-09</td><td data-l='Before tax'>35.99</td><td data-l='Tax'>5.40</td><td data-l='Total'>not found</td><td data-l='Check'><span class='flag warn'>Missing total</span></td></tr><tr><td data-l='File'>scan-03.jpg</td><td data-l='Supplier'>unclear</td><td data-l='Date'>unclear</td><td data-l='Before tax'>unclear</td><td data-l='Tax'>unclear</td><td data-l='Total'>unclear</td><td data-l='Check'><span class='flag warn'>Too blurry: rescan</span></td></tr><tr><td data-l='File'>scan-04.jpg</td><td data-l='Supplier'>Example Hardware</td><td data-l='Date'>2026-12-03</td><td data-l='Before tax'>60.50</td><td data-l='Tax'>9.08</td><td data-l='Total'>69.58</td><td data-l='Check'><span class='flag warn'>Possible duplicate of scan-01</span></td></tr></tbody></table>
+<h2>3. Your team checks it</h2>
+<p>Nothing is used until a person has looked at it. A missing or unreadable value is flagged, not guessed. The checked table can then be saved as a CSV file.</p>
+<p>If you would like to try it on a few of your own files with private details removed, reply to my email.</p>
+</main>
+</div></body></html>
