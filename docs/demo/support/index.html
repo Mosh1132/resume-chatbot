@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Customer support example | Mosh</title>
+<meta name="claude:search" content="An illustration of an AI customer support assistant. It answers a made-up shop's customer from the shop's return policy, then holds a refund request until a staff member approves it.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/service.css">
+<link rel="stylesheet" href="/pages.css">
+<style>
+:root{--accent:#3d35d6;--bg:#f3f3ee;--text:#0f100e;--muted:#5b5f57;--border:#d9dacf;--card:#fbfbf8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--accent:#b4a9ff;--bg:#0e0f0d;--text:#f2f3ec;--muted:#a3a89b;--border:#2a2c26;--card:#171814}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 48px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0 14px}
+h2{font-size:1.4rem;margin:40px 0 14px}
+.lead{color:var(--muted);font-size:1.1rem}
+.note{display:inline-block;background:#c9f63f;color:#0f100e;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+figure{margin:0}
+.paper{background:#fff;color:#222;border:1px solid var(--border);border-radius:6px;padding:12px;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:176px}
+.paper b,.paper small{display:block;text-align:center} .paper small{margin-bottom:8px;font-size:11px}
+.r{display:flex;justify-content:space-between;gap:6px}
+.torn{clip-path:polygon(0 0,100% 0,100% 88%,88% 94%,74% 87%,60% 95%,45% 88%,30% 96%,15% 89%,0 94%)}
+.blur b,.blur small,.blur .r{filter:blur(2.6px)}
+.tilt{transform:rotate(2deg)}
+figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--border)}
+.flag{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:600;font-size:13px}
+.ok{background:#d8f5a2;color:#1e3a00} .warn{background:#ffd9a8;color:#5a2e00}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+thead{display:none} table,tbody,tr,td{display:block} tr{padding:8px 0;border-top:1px solid var(--border)}
+td{border:0;padding:3px 12px;display:flex;justify-content:space-between;gap:12px} td::before{content:attr(data-l);color:var(--muted)}}
+
+.chat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;border-radius:16px;padding:10px 14px;border:1px solid var(--border)}
+.them{align-self:flex-start;background:var(--bg)} .ai{align-self:flex-end;background:#c9f63f;color:#0f100e;border-color:#c9f63f}
+.msg small{display:block;font-size:12px;font-weight:700;opacity:.7}
+.hold{border:2px dashed var(--accent);border-radius:20px;padding:18px;background:var(--card)}
+.hold p{margin:6px 0}
+.btn{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-weight:600;margin:8px 8px 0 0}
+@media (max-width:600px){.msg{max-width:92%}}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="/">Mosh</a><div class="links"><a href="/#services">Services</a><a href="/work/">Work</a><a href="/blog/">Articles</a></div><details class="menu"><summary>Menu</summary><div><a href="/">Home</a><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/blog/">Articles</a><a href="/#contact">Contact</a></div></details><a class="button" href="/#contact">Describe your task</a></nav>
+<main>
+<span class="note" style="margin-top:32px">Illustration with a made-up shop. Not a live tool or client work.</span>
+<h1>Quick answers, and a person approves refunds</h1>
+<p class="lead">This shows what a support assistant I can build for you would do. It answers simple questions from your own policy. Anything that moves money waits for your staff.</p>
+<h2>1. A simple question is answered</h2>
+<div class="chat">
+<div class='msg them'><small>Customer</small>Hi, can I still return a kettle I bought two weeks ago?</div>
+<div class='msg ai'><small>Assistant (automated)</small>Yes. Unused items can be returned within 30 days with the receipt.<br><small>Source: Return policy, section 2</small></div>
+</div>
+<h2>2. A refund is held</h2>
+<div class="chat">
+<div class='msg them'><small>Customer</small>The one I got has a cracked lid. I want my money back. Order 1042.</div>
+<div class='msg ai'><small>Assistant (automated)</small>I am sorry about the lid. I have passed your refund request to our team. A person will check it and reply to you.</div>
+</div>
+<h2>3. Your staff decide</h2>
+<div class="hold">
+<b>Waiting for approval: refund for order 1042</b>
+<p>Item: kettle, $39.99. Bought 14 days ago. Reason: cracked lid.</p>
+<p>Policy check: within 30 days. Damaged items can be refunded (section 4).</p>
+<p>Suggested reply: "Your refund of $39.99 has been approved. Thank you for letting us know."</p>
+<span class="btn">Approve</span><span class="btn">Edit reply</span><span class="btn">Decline</span>
+<p style="color:var(--muted);font-size:13px">Buttons are for illustration only.</p>
+</div>
+<p>No refund is made and no approval is promised until a person says yes.</p>
+<p>If you would like to talk about how this could work with your own questions and policies, reply to my email.</p>
+</main>
+</div></body></html>
